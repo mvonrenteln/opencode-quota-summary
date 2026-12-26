@@ -3,11 +3,15 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 export function exportFilePath(env = process.env, home = homedir()) {
+  const override = env.OPENCODE_QUOTA_EXPORT_PATH?.trim();
+  if (override) return override;
   const cacheHome = env.XDG_CACHE_HOME?.trim();
   return join(cacheHome || join(home, ".cache"), "opencode", "quota-export.json");
 }
 
 export function settingsFilePath(env = process.env, home = homedir()) {
+  const override = env.OPENCODE_QUOTA_SETTINGS_PATH?.trim();
+  if (override) return override;
   const configHome = env.XDG_CONFIG_HOME?.trim() || join(home, ".config");
   return join(configHome, "opencode", "opencode-quota", "settings.jsonc");
 }
