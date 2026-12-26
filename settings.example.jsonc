@@ -1,0 +1,48 @@
+// Example OpenCode Quota settings for quota-summary.
+// Copy to ~/.config/opencode/opencode-quota/settings.jsonc and replace placeholders.
+// Never put API keys, tokens or cookies in this file.
+{
+  "version": 6,
+  "providers": {
+    // Provider ids hidden from the quota overview, e.g. ["provider-id"].
+    "off": [],
+    "openai": {
+      "codexCliSource": false,
+      "resetCredits": false
+    },
+    "custom": [
+      {
+        "id": "example-provider",
+        "providerId": "example-provider",
+        "label": "Example Provider",
+        "mode": "remote-api",
+        "url": "https://gateway.example/v1/key/info",
+        "format": "json-v1",
+        "adapter": {
+          "mappings": [
+            {
+              "resultType": "budget",
+              "name": "Monthly",
+              "label": "Monthly:",
+              // A UTC calendar-month start. quota-summary advances this literal each month.
+              "resetTime": {
+                "literal": "2030-01-01T00:00:00Z",
+                "encoding": "iso-8601"
+              },
+              "metric": {
+                "type": "spend-budget",
+                "spend": { "path": ["info", "spend"] },
+                "budget": { "path": ["info", "max_budget"] }
+              }
+            }
+          ]
+        },
+        // Switch on only after reviewing the URL and key source.
+        "enabled": false
+      }
+    ]
+  },
+  "system": {
+    "exportFile": true
+  }
+}
