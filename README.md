@@ -26,6 +26,26 @@ cp quota-summary.js .opencode/plugins/quota-summary.js
 
 OpenCode discovers local plugins automatically.
 
+## Settings template
+
+`settings.example.jsonc` is a placeholder template for `~/.config/opencode/opencode-quota/settings.jsonc`:
+
+- shows a generic `remote-api` custom provider with a `json-v1` monthly budget adapter
+- uses only synthetic placeholder ids, labels, URLs and paths
+- contains no real provider data and no credentials
+- keeps the custom provider disabled until reviewed and enabled
+
+Replace the placeholders (`example-provider`, `gateway.example`, JSON paths, reset literal) with your own values. Never put API keys, tokens or cookies in the settings file.
+
+## Path configuration
+
+Default paths follow XDG conventions and can be overridden:
+
+| Environment variable | Default |
+| --- | --- |
+| `OPENCODE_QUOTA_EXPORT_PATH` | `$XDG_CACHE_HOME/opencode/quota-export.json` or `~/.cache/opencode/quota-export.json` |
+| `OPENCODE_QUOTA_SETTINGS_PATH` | `$XDG_CONFIG_HOME/opencode/opencode-quota/settings.jsonc` or `~/.config/opencode/opencode-quota/settings.jsonc` |
+
 ## Tool
 
 ```ts
@@ -52,7 +72,17 @@ All names and values in this example are synthetic.
 
 ## Monthly reset literals
 
-Some `json-v1` adapters need a literal reset timestamp for calendar-month budgets. While OpenCode runs, this plugin keeps `resetTime.literal` timestamps in `~/.config/opencode/opencode-quota/settings.jsonc` that are set to the first day of a UTC month current (checked on start and once per minute). It only changes that timestamp inside the settings file.
+Some `json-v1` adapters need a literal reset timestamp for calendar-month budgets. While OpenCode runs, this plugin keeps `resetTime.literal` timestamps in the configured settings file that are set to the first day of a UTC month current (checked on start and once per minute). It only changes that timestamp inside the settings file.
+
+## Test
+
+Requires Node.js 22+:
+
+```sh
+npm test
+# or
+node --test
+```
 
 ## Privacy
 
