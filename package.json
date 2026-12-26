@@ -1,0 +1,11 @@
+{
+  "name": "opencode-quota-summary",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Compact quota_summary tool for OpenCode Quota JSON exports",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}
