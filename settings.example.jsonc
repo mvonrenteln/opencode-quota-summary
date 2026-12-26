@@ -6,10 +6,6 @@
   "providers": {
     // Provider ids hidden from the quota overview, e.g. ["provider-id"].
     "off": [],
-    "openai": {
-      "codexCliSource": false,
-      "resetCredits": false
-    },
     "custom": [
       {
         "id": "example-provider",
